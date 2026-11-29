@@ -1,0 +1,772 @@
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Портфолио AI-навыков · Синицина Мария</title>
+  <style>
+    /* ----- СБРОС И БАЗОВЫЕ ПЕРЕМЕННЫЕ ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: rgba(20, 30, 55, 0.75);
+      --bg-card-hover: rgba(30, 45, 80, 0.9);
+      --accent-1: #2a6df4;
+      --accent-2: #8b5cf6;
+      --accent-3: #06b6d4;
+      --text-primary: #f0f4ff;
+      --text-secondary: #b6c8f0;
+      --border-light: rgba(120, 160, 255, 0.25);
+      --shadow-card: 0 20px 35px -8px rgba(0, 0, 0, 0.7);
+      --shadow-hover: 0 30px 50px -12px rgba(42, 109, 244, 0.4);
+      --gradient-heading: linear-gradient(135deg, #ffffff 0%, #9bb9ff 40%, #a78bfa 80%);
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(42, 109, 244, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.08) 0%, transparent 60%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      width: 100%;
+    }
+
+    /* ----- ШАПКА (ДВЕ КОЛОНКИ) ----- */
+    .header {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 3rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    .header-text h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      background: var(--gradient-heading);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px rgba(42, 109, 244, 0.3);
+      opacity: 0.95;
+      margin-bottom: 0.5rem;
+    }
+
+    .header-text .subhead {
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .header-text .subhead span {
+      background: rgba(42, 109, 244, 0.2);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #c7d9ff;
+      border: 1px solid rgba(42, 109, 244, 0.4);
+    }
+
+    /* ФОТО СПРАВА */
+    .header-photo {
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 1 / 1;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(120, 160, 255, 0.35);
+      box-shadow: 
+        0 20px 40px -12px rgba(0, 0, 0, 0.8),
+        0 0 30px rgba(42, 109, 244, 0.3);
+      position: relative;
+      justify-self: end;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .header-photo:hover {
+      transform: translateY(-4px);
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.9),
+        0 0 40px rgba(139, 92, 246, 0.4);
+    }
+
+    .header-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ----- СЕТКА КАРТОЧЕК НАВЫКОВ ----- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 1.8rem 1.5rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+
+    @media (hover: hover) {
+      .skill-card:hover {
+        transform: translateY(-10px);
+        background: var(--bg-card-hover);
+        border-color: rgba(42, 109, 244, 0.7);
+        box-shadow: var(--shadow-hover);
+      }
+      .skill-card:hover::before {
+        opacity: 1;
+      }
+    }
+
+    @media (hover: none) {
+      .skill-card:active {
+        transform: translateY(-4px) scale(0.99);
+        background: var(--bg-card-hover);
+        border-color: rgba(42, 109, 244, 0.7);
+        box-shadow: var(--shadow-hover);
+        transition: all 0.15s ease;
+      }
+      .skill-card:active::before {
+        opacity: 1;
+      }
+    }
+
+    /* ----- SVG-ИКОНКИ ----- */
+    .skill-icon {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(42, 109, 244, 0.18), rgba(139, 92, 246, 0.12));
+      border: 1px solid rgba(120, 160, 255, 0.3);
+      box-shadow: 
+        0 8px 20px -6px rgba(42, 109, 244, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    @media (hover: hover) {
+      .skill-card:hover .skill-icon {
+        transform: scale(1.08) rotate(-3deg);
+        border-color: rgba(6, 182, 212, 0.6);
+        box-shadow: 
+          0 12px 28px -6px rgba(42, 109, 244, 0.8),
+          0 0 24px rgba(139, 92, 246, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      }
+    }
+
+    .skill-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: url(#iconGradient);
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 6px rgba(42, 109, 244, 0.6));
+      transition: filter 0.3s;
+    }
+
+    .skill-card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, #fff, #b8d0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .skill-card p {
+      font-size: 0.95rem;
+      color: #cbd5f0;
+      flex-grow: 1;
+    }
+
+    /* ----- БЛОКИ КЕЙСОВ (ВЫДЕЛЕННЫЕ) ----- */
+    .cases-section {
+      margin: 3rem 0;
+    }
+
+    .cases-section h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #e2eaff;
+    }
+
+    .cases-section h2::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-1), transparent);
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .case-card {
+      background: linear-gradient(145deg, rgba(42, 109, 244, 0.15), rgba(139, 92, 246, 0.08));
+      border-radius: 24px;
+      padding: 1.8rem 1.6rem;
+      border: 1px solid rgba(42, 109, 244, 0.3);
+      transition: transform 0.25s ease, border-color 0.3s;
+      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (hover: hover) {
+      .case-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent-2);
+      }
+    }
+
+    .case-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: rgba(42, 109, 244, 0.35);
+      padding: 0.25rem 1rem;
+      border-radius: 30px;
+      color: #d0e0ff;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(42, 109, 244, 0.6);
+    }
+
+    .case-card h4 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: #ffffff;
+    }
+
+    .case-card p {
+      font-size: 0.95rem;
+      color: #c2d2f0;
+      margin-bottom: 1.2rem;
+    }
+
+    .case-metric {
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #9bb9ff;
+    }
+
+    .case-metric::before {
+      content: '↗';
+      font-size: 1.2rem;
+      color: var(--accent-3);
+    }
+
+    /* ----- ИНСТРУМЕНТЫ ----- */
+    .tools-section {
+      margin: 3rem 0;
+    }
+
+    .tools-section h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #e2eaff;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .tools-section h2::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-2), transparent);
+    }
+
+    .tools-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .tool-tag {
+      background: rgba(30, 45, 80, 0.7);
+      border: 1px solid rgba(42, 109, 244, 0.4);
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #d1e0ff;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(4px);
+      cursor: default;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (hover: hover) {
+      .tool-tag:hover {
+        background: rgba(42, 109, 244, 0.3);
+        border-color: var(--accent-3);
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(42, 109, 244, 0.3);
+      }
+    }
+
+    /* ----- КОНТАКТЫ ----- */
+    .contacts-section {
+      margin-top: 3rem;
+      padding: 2rem 2rem;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(42, 109, 244, 0.12), rgba(139, 92, 246, 0.08));
+      border: 1px solid rgba(120, 160, 255, 0.3);
+      box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    .contacts-section h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #e2eaff;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .contacts-section h2::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-3), transparent);
+    }
+
+    .contacts-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 3rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      color: #d1e0ff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .contact-item:hover {
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(42, 109, 244, 0.18);
+      border: 1px solid rgba(120, 160, 255, 0.35);
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .contact-item:hover .contact-icon {
+      background: rgba(42, 109, 244, 0.35);
+      border-color: var(--accent-3);
+      box-shadow: 0 0 18px rgba(42, 109, 244, 0.45);
+    }
+
+    .contact-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: url(#iconGradient);
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ----- АДАПТИВНОСТЬ ----- */
+    @media (max-width: 900px) {
+      .header {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1.5rem;
+      }
+      .header-photo {
+        justify-self: center;
+        max-width: 220px;
+        margin: 0 auto;
+      }
+      .header-text .subhead {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 1.5rem 1rem;
+      }
+
+      .header-text .subhead {
+        font-size: 1rem;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .skills-grid,
+      .cases-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-card {
+        padding: 1.5rem 1.2rem;
+      }
+
+      .skill-card h3 {
+        font-size: 1.3rem;
+      }
+
+      .case-card {
+        padding: 1.5rem 1.2rem;
+      }
+
+      .header-photo {
+        max-width: 200px;
+      }
+
+      .contacts-section {
+        padding: 1.5rem 1.2rem;
+      }
+
+      .contacts-grid {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .contact-item {
+        font-size: 0.95rem;
+      }
+    }
+
+    /* Плавное появление карточек */
+    .skill-card, .case-card {
+      animation: fadeInUp 0.6s ease backwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .skill-card:nth-child(1) { animation-delay: 0.05s; }
+    .skill-card:nth-child(2) { animation-delay: 0.1s; }
+    .skill-card:nth-child(3) { animation-delay: 0.15s; }
+    .skill-card:nth-child(4) { animation-delay: 0.2s; }
+    .skill-card:nth-child(5) { animation-delay: 0.25s; }
+    .skill-card:nth-child(6) { animation-delay: 0.3s; }
+    .skill-card:nth-child(7) { animation-delay: 0.35s; }
+    .skill-card:nth-child(8) { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+  <!-- Глобальный SVG-градиент -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#60a5fa"/>
+        <stop offset="50%" stop-color="#a78bfa"/>
+        <stop offset="100%" stop-color="#22d3ee"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="container">
+    <!-- ШАПКА С ФОТО -->
+    <header class="header">
+      <div class="header-text">
+        <h1>Портфолио AI‑навыков<br>экономиста-аналитика</h1>
+        <div class="subhead">
+          Синицина Мария Сергеевна
+          <span>AI & Finance</span>
+        </div>
+      </div>
+      <div class="header-photo">
+        <img src="maria.jpg.png" alt="Синицина Мария Сергеевна">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Синицина Мария Сергеевна">
+      </div>
+    </header>
+
+    <!-- СЕТКА НАВЫКОВ -->
+    <div class="skills-grid">
+
+      <!-- 1. Промпт-инжиниринг -->
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            <path d="M8 9h8M8 13h5"/>
+          </svg>
+        </div>
+        <h3>Промпт-инжиниринг. Техники написания промтов</h3>
+        <p>Умение адаптировать промт под задачу. Выбор и применение подходящей техники промт-инжиниринга (ролевой, диалоговой, мультимодальной, последовательной или с использованием фреймворка) в зависимости от цели, сложности задачи и ожидаемого результата. Навык взаимодействия с нейросетью как с инструментом решения профессиональных задач. Составление промптов для получения структурированных, конкретных и практически применимых результатов: стратегий, планов, аналитических отчётов и решений для автоматизации рабочих процессов.</p>
+      </div>
+
+      <!-- 2. AI-аналитика и моделирование -->
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 17l6-6 4 4 8-8"/>
+            <path d="M15 7h6v6"/>
+            <circle cx="12" cy="12" r="2"/>
+          </svg>
+        </div>
+        <h3>AI-аналитика данных и финансовое моделирование</h3>
+        <p>Использование AI для обработки больших массивов данных, выявления закономерностей, анализа отклонений и поиска причин изменения показателей. Применение AI для построения финансовых моделей, прогнозирования выручки, затрат, прибыли, EBITDA и денежных потоков.</p>
+      </div>
+
+      <!-- 3. Excel и VBA -->
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
+          </svg>
+        </div>
+        <h3>Работа с Excel и VBA с помощью AI</h3>
+        <p>Создание и настройка формул для расчета в Google Таблицах и Excel с помощью нейросетей. Использование нейросетей для исправления ошибок в формулах и генерации макросов для автоматизации расчетов.</p>
+      </div>
+
+      <!-- 4. AI-визуализация -->
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="4" width="20" height="14" rx="2"/>
+            <path d="M8 20h8M12 16v4"/>
+            <path d="M7 13l3-3 2 2 4-4"/>
+          </svg>
+        </div>
+        <h3>AI-визуализация данных</h3>
+        <p>Создание аналитических дашбордов, графиков, презентаций и визуальных отчетов для эффективного контроля бизнес-показателей. Использование нейросетей для автоматической генерации скриптов и реализации дашбордов в Google таблицах с динамическим обновлением данных.</p>
+      </div>
+
+      <!-- 5. Бюджетирование -->
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <path d="M2 10h20"/>
+            <circle cx="16" cy="15" r="1.5"/>
+            <path d="M6 15h4"/>
+          </svg>
+        </div>
+        <h3>Бюджетирование с нуля с помощью нейросетей</h3>
+        <p>Формирование структуры центров финансовой ответственности (ЦФО) с учетом специфики компании. Определение ключевых количественных и суммовых показателей для планирования бюджета по каждому ЦФО. Создание консолидированной формы бюджета и подготовка индивидуальных Excel-шаблонов для сбора данных от подразделений.</p>
+      </div>
+
+      <!-- 6. Проверка бюджета -->
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </div>
+        <h3>Проверка бюджета и расчет плана</h3>
+        <p>Проведение верхнеуровневой проверки бюджетной модели, сформированной нейросетью, с использованием сводных таблиц. Анализ рентабельности по данным из разных ИИ-инструментов и выявление расхождений. Использование Excel для сравнения и визуальной проверки суммовых и количественных показателей бюджета.</p>
+      </div>
+
+      <!-- 7. Глубинное исследование -->
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.35-4.35"/>
+            <path d="M11 8v6M8 11h6"/>
+          </svg>
+        </div>
+        <h3>Глубинное исследование</h3>
+        <p>Проведение глубинных исследований с помощью нейросетей для сбора фактов и данных из внешних источников. Создание качественных промтов для выполнения глубинного исследования, с фокусом на получении конкретных и точных данных. Анализ и интерпретация результатов глубинных исследований, включая использование полученных данных для подготовки отчетов и презентаций.</p>
+      </div>
+
+      <!-- 8. DCF -->
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 17l6-6 4 4 8-8"/>
+            <path d="M15 7h6v6"/>
+            <path d="M3 21h18"/>
+          </svg>
+        </div>
+        <h3>Оценка стоимости компаний методом DCF</h3>
+        <p>Расчет стоимости компании методом дисконтированных денежных потоков (DCF), включая использование необходимых финансовых данных и расчетов. Применение нейросетей для анализа и уточнения финансовых показателей, таких как ставка дисконтирования и темп роста денежных потоков. Оценка различных методов оценки компаний, включая сравнительный метод, метод DCF и метод мультипликаторов для определения наиболее подходящего способа для разных типов бизнеса.</p>
+      </div>
+
+    </div>
+
+    <!-- ПРИМЕРЫ КЕЙСОВ -->
+    <section class="cases-section">
+      <h2>Примеры кейсов</h2>
+      <div class="cases-grid">
+
+        <div class="case-card">
+          <div class="case-tag">Промпт-инжиниринг</div>
+          <h4>SWOT-анализ и диагностика</h4>
+          <p>SWOT-анализ, диагностика финансового состояния, оценка бизнеса и прогноз показателей в Excel. Время выполнения: около 2–3 часов вместо 19–22 часов.</p>
+          <div class="case-metric">экономия 85–90%</div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-tag">AI-аналитика</div>
+          <h4>Финансовая модель электросетевой компании</h4>
+          <p>Финансовый анализ электросетевой компании за 2025 год и построение финансовой модели на 2026–2030 годы. Время выполнения с нейросетью — около 2–4 часов вместо 24–32 часов.</p>
+          <div class="case-metric">экономия 85–90%</div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-tag">Excel и VBA</div>
+          <h4>VBA-макрос для расчёта продаж</h4>
+          <p>VBA-макрос для расчета продаж с учетом скидок, выполнения плана, цветовой индикации и комментариев при перевыполнении. Время выполнения — около 15 минут вместо 60–90 минут.</p>
+          <div class="case-metric">экономия 75–83%</div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-tag">Визуализация</div>
+          <h4>Дашборд рентабельности проектов</h4>
+          <p>Разработка ТЗ и VBA-скрипта интерактивного дашборда рентабельности строительных проектов с фильтрами, диаграммами и цветовой индикацией. Время выполнения — около 3–5 часов вместо 24–32 часов.</p>
+          <div class="case-metric">экономия 80–85%</div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-tag">Бюджетирование</div>
+          <h4>Методология бюджетирования</h4>
+          <p>Разработка методологии бюджетирования электросетевой компании: структура из 16 ЦФО, формы бюджетов и консолидация в БДР, БДДС и инвестиционный бюджет. Время выполнения — около 22–32 часов вместо 120–160 часов.</p>
+          <div class="case-metric">экономия 78–82%</div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-tag">Проверка бюджета</div>
+          <h4>Бюджет логистической компании</h4>
+          <p>Построение бюджета логистической компании на полугодие с учетом сезонности, план-факт анализа, контрольных сумм и пояснительной записки. Время выполнения — около 2–4 часов вместо 24–32 часов.</p>
+          <div class="case-metric">экономия 85–90%</div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-tag">Исследование</div>
+          <h4>Рынок угля до 2030 года</h4>
+          <p>Исследование российского рынка угля: анализ игроков, сегментов, регионов, логистики, рисков и сценариев до 2030 года с использованием внешних источников. Время подготовки чернового отчета — около 1,5–3 часов вместо 40–60 часов.</p>
+          <div class="case-metric">экономия 93–96%</div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-tag">DCF</div>
+          <h4>Оценка компании методом DCF</h4>
+          <p>Оценка компании методом DCF: пятилетняя модель FCFF, расчет WACC и терминальной стоимости, дисконтирование и анализ чувствительности. Время выполнения — около 15–20 минут вместо 6–8 часов.</p>
+          <div class="case-metric">экономия 95–96%</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ИНСТРУМЕНТЫ -->
+    <section class="tools-section">
+      <h2>Инструменты</h2>
+      <div class="tools-grid">
+        <span class="tool-tag">ChatGPT</span>
+        <span class="tool-tag">Claude</span>
+        <span class="tool-tag">Python (pandas)</span>
+        <span class="tool-tag">Excel / VBA</span>
+        <span class="tool-tag">Google Sheets</span>
+        <span class="tool-tag">Power BI</span>
+        <span class="tool-tag">Tableau</span>
+        <span class="tool-tag">SQL</span>
+        <span class="tool-tag">Notion AI</span>
+        <span class="tool-tag">Perplexity</span>
+        <span class="tool-tag">Zapier</span>
+        <span class="tool-tag">Figma</span>
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section class="contacts-section">
+      <h2>Контакты</h2>
+      <div class="contacts
